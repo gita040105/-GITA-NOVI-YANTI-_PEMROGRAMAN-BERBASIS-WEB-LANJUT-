@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Super Web App Hari 1-15</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<style>
+
+/* =========================
+   GLOBAL STYLE
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#74ebd5,#acb6e5);
+    min-height:100vh;
+    padding:30px 15px;
+    color:#333;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    max-width:950px;
+    margin:auto;
+    background:rgba(255,255,255,0.95);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:30px;
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.15);
+    animation:muncul 1s ease;
+}
+
+@keyframes muncul{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   TITLE
+========================= */
+
+.main-title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:30px;
+    color:#222;
+    text-shadow:1px 1px 5px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   SECTION CARD
+========================= */
+
+.section{
+    background:white;
+    margin-top:25px;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:
+    0 5px 15px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.section:hover{
+    transform:translateY(-3px);
+}
+
+.section h2{
+    margin-bottom:15px;
+    color:#444;
+}
+
+/* =========================
+   PROFILE
+========================= */
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.profile img{
+    width:170px;
+    height:170px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid #74ebd5;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+.text p{
+    margin-top:5px;
+    margin-bottom:15px;
+}
+
+/* =========================
+   INPUT
+========================= */
+
+input{
+    width:100%;
+    padding:14px;
+    margin-top:10px;
+    border-radius:12px;
+    border:1px solid #ccc;
+    outline:none;
+    transition:0.3s;
+    font-size:15px;
+}
+
+input:focus{
+    border-color:#74ebd5;
+    box-shadow:0 0 10px rgba(116,235,213,0.5);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+    margin-top:12px;
+    margin-right:10px;
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(to right,#4CAF50,#2ecc71);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* =========================
+   LIST
+========================= */
+
+ul{
+    margin-top:15px;
+}
+
+li{
+    list-style:none;
+    background:#f8f8f8;
+    margin-top:10px;
+    padding:14px;
+    border-radius:12px;
+    transition:0.3s;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+li:hover{
+    background:#e8f7ff;
+    transform:translateX(5px);
+}
+
+/* =========================
+   USER API
+========================= */
+
+.user-img{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* =========================
+   TEXT
+========================= */
+
+#loading{
+    display:none;
+    color:blue;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+#error{
+    color:red;
+    margin-top:10px;
+}
+
+a{
+    color:#2196F3;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+a:hover{
+    color:#0d6efd;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    text-align:center;
+    margin-top:30px;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    text-shadow:1px 1px 5px rgba(0,0,0,0.2);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:700px){
+
+    .profile{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .main-title{
+        font-size:30px;
+    }
+
+    button{
+        width:100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="main-title">
+        PORTOFOLIO MAHASISWA
+    </h1>
+
+    <!-- PROFIL -->
+    <div class="section">
+
+        <h2>👤 Profil Saya</h2>
+
+        <div class="profile">
+
+            <img src="fotogitaa.jpg">
+
+            <div class="text">
+
+                <h2>Nama</h2>
+                <p>Gita Novi Yanti</p>
+
+                <h2>Tentang Saya</h2>
+
+<p style="text-align: justify;">
+    Saya adalah mahasiswa <b>Sistem Informasi</b> dari 
+    <b>Universitas Islam Indragiri</b>, Fakultas Teknik dan Ilmu Komputer, 
+    angkatan 2023.
+</p>
+
+<p style="text-align: justify;">
+    Saya berjenis kelamin perempuan dan lahir di 
+    Tembilahan, 4 Januari 2005. Saat ini saya tinggal di 
+    Jalan Pekan Arba.
+</p>
+
+<p style="text-align: justify;">
+    Saya memiliki ketertarikan pada dunia teknologi, 
+    khususnya di bidang pengembangan website dan sistem informasi. 
+    Sebagai mahasiswa Sistem Informasi, saya terus belajar dan 
+    mengembangkan kemampuan dalam bidang pemrograman, desain web, 
+    serta teknologi digital agar dapat menjadi pribadi yang kreatif 
+    dan siap menghadapi perkembangan teknologi di masa depan.
+</p>
+                <h2>Hobi</h2>
+                <p>Ngoding, Membaca, Traveling</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <div class="section">
+
+        <h2>⚡ JavaScript Dasar</h2>
+
+        <p id="teks">
+            Ini teks awal
+        </p>
+
+        <button onclick="ubahTeks()">
+            Ubah Teks
+        </button>
+
+        <button onclick="ubahWarna()">
+            Ubah Warna
+        </button>
+
+        <button onclick="munculAlert()">
+            Alert
+        </button>
+
+    </div>
+
+    <!-- INPUT NAMA -->
+    <div class="section">
+
+        <h2>👤 Masukkan Nama</h2>
+
+        <input
+        type="text"
+        id="namaInput"
+        placeholder="Ketik nama..."
+        >
+
+        <button onclick="tampilkanNama()">
+            Tampilkan
+        </button>
+
+        <p id="hasilNama"></p>
+
+    </div>
+
+    <!-- HOBI -->
+    <div class="section">
+
+        <h2>🎯 Daftar Hobi</h2>
+
+        <input
+        type="text"
+        id="hobiInput"
+        placeholder="Masukkan hobi..."
+        >
+
+        <button onclick="tambahHobi()">
+            Tambah Hobi
+        </button>
+
+        <button onclick="hapusSemua()">
+            Hapus Semua
+        </button>
+
+        <p style="margin-top:10px;">
+            Klik hobi untuk menghapus 👆
+        </p>
+
+        <ul id="listHobi"></ul>
+
+    </div>
+
+    <!-- TARGET -->
+    <div class="section">
+
+        <h2>🎯 Target Belajar Hari 1-15</h2>
+
+        <ul>
+
+            <li>✅ HTML Dasar</li>
+            <li>✅ Struktur Website</li>
+            <li>✅ CSS Dasar</li>
+            <li>✅ Flexbox</li>
+            <li>✅ JavaScript Dasar</li>
+            <li>✅ DOM & Event</li>
+            <li>✅ Mini Project</li>
+            <li>✅ JavaScript Modern ES6</li>
+            <li>✅ Array & Loop</li>
+            <li>✅ Fetch API</li>
+            <li>✅ Loading & Error</li>
+            <li>✅ Search & Filter</li>
+            <li>✅ Local Storage</li>
+            <li>✅ Upgrade UI</li>
+            <li>✅ Struktur Project Profesional</li>
+
+        </ul>
+
+    </div>
+
+    <!-- SKILL -->
+    <div class="section">
+
+        <h2>💻 Skill Saya</h2>
+
+        <ul>
+
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Flexbox</li>
+            <li>JavaScript</li>
+            <li>DOM</li>
+            <li>Fetch API</li>
+            <li>Local Storage</li>
+
+        </ul>
+
+    </div>
+
+    <!-- KETIK -->
+    <div class="section">
+
+        <h2>⌨️ Ketik Sesuatu</h2>
+
+        <input
+        type="text"
+        id="inputKetik"
+        placeholder="Ketik sesuatu..."
+        >
+
+        <p id="output" style="margin-top:10px;"></p>
+
+    </div>
+
+    <!-- WEBSITE FAVORIT -->
+    <div class="section">
+
+        <h2>🌐 Website Favorit ❤️</h2>
+
+        <ul>
+
+            <li>
+                📺 
+                <a href="https://www.youtube.com/" target="_blank">
+                    YouTube
+                </a>
+            </li>
+
+            <li>
+                🌎 
+                <a href="https://www.google.com/" target="_blank">
+                    Google
+                </a>
+            </li>
+
+            <li>
+                💻 
+                <a href="https://github.com/" target="_blank">
+                    GitHub
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- FETCH API -->
+    <div class="section">
+
+        <h2>🌐 Data User API</h2>
+
+        <input
+        type="text"
+        id="searchInput"
+        placeholder="Cari user..."
+        >
+
+        <p id="loading">
+            ⏳ Loading data...
+        </p>
+
+        <p id="error"></p>
+
+        <ul id="dataUser"></ul>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 - Website Portfolio Gita Novi Yanti 🚀
+</footer>
+
+<script>
+
+/* =========================
+   HARI 5 ALERT
+========================= */
+
+alert("Selamat datang di website saya! 🎉");
+
+/* =========================
+   HARI 5
+========================= */
+
+function ubahTeks(){
+
+    document.getElementById("teks")
+    .innerHTML =
+    "Teks sudah berubah 🚀";
+
+}
+
+function ubahWarna(){
+
+    document.body.style.background =
+    "linear-gradient(to right,#ffecd2,#fcb69f)";
+
+}
+
+function munculAlert(){
+
+    alert("Halo! Terima kasih sudah berkunjung 😎");
+
+}
+
+/* =========================
+   HARI 6
+========================= */
+
+const tampilkanNama = () => {
+
+    let nama =
+    document.getElementById("namaInput").value;
+
+    if(nama === ""){
+
+        alert("Nama tidak boleh kosong!");
+
+        return;
+
+    }
+
+    document.getElementById("hasilNama")
+    .innerHTML =
+    `Halo ${nama} 👋`;
+
+}
+
+/* =========================
+   EVENT KETIK
+========================= */
+
+document
+.getElementById("inputKetik")
+.addEventListener(
+    "keyup",
+    function(){
+
+        document
+        .getElementById("output")
+        .innerHTML =
+        this.value;
+
+    }
+);
+
+/* =========================
+   ARRAY & LOCAL STORAGE
+========================= */
+
+let daftarHobi =
+JSON.parse(
+localStorage.getItem("hobi")
+) || [];
+
+/* =========================
+   TAMBAH HOBI
+========================= */
+
+const tambahHobi = () => {
+
+    let input =
+    document.getElementById("hobiInput");
+
+    let hobi =
+    input.value.trim();
+
+    if(hobi === ""){
+
+        alert("Hobi tidak boleh kosong!");
+
+        return;
+
+    }
+
+    daftarHobi.push(hobi);
+
+    localStorage.setItem(
+        "hobi",
+        JSON.stringify(daftarHobi)
+    );
+
+    renderHobi();
+
+    input.value = "";
+
+}
+
+/* =========================
+   RENDER HOBI
+========================= */
+
+const renderHobi = () => {
+
+    let list =
+    document.getElementById("listHobi");
+
+    list.innerHTML = "";
+
+    daftarHobi.forEach((item,index)=>{
+
+        let li =
+        document.createElement("li");
+
+        li.innerHTML =
+        `🎯 ${item}`;
+
+        li.onclick = () => {
+
+            daftarHobi =
+            daftarHobi.filter(
+                (_,i)=>i !== index
+            );
+
+            localStorage.setItem(
+                "hobi",
+                JSON.stringify(daftarHobi)
+            );
+
+            renderHobi();
+
+        };
+
+        list.appendChild(li);
+
+    });
+
+}
+
+/* =========================
+   HAPUS SEMUA
+========================= */
+
+const hapusSemua = () => {
+
+    localStorage.removeItem("hobi");
+
+    daftarHobi = [];
+
+    renderHobi();
+
+}
+
+/* =========================
+   ENTER KEY
+========================= */
+
+document
+.getElementById("hobiInput")
+.addEventListener(
+    "keyup",
+    function(event){
+
+        if(event.key === "Enter"){
+
+            tambahHobi();
+
+        }
+
+    }
+);
+
+/* =========================
+   FETCH API
+========================= */
+
+let semuaUser = [];
+
+const ambilData = async () => {
+
+    let loading =
+    document.getElementById("loading");
+
+    let errorText =
+    document.getElementById("error");
+
+    let list =
+    document.getElementById("dataUser");
+
+    loading.style.display = "block";
+
+    errorText.innerHTML = "";
+
+    list.innerHTML = "";
+
+    try{
+
+        let response =
+        await fetch(
+            "https://dummyjson.com/users"
+        );
+
+        if(!response.ok){
+
+            throw new Error(
+                "Gagal mengambil data!"
+            );
+
+        }
+
+        let data =
+        await response.json();
+
+        semuaUser = data.users;
+
+        renderUser(semuaUser);
+
+        loading.style.display = "none";
+
+    }catch(error){
+
+        loading.style.display = "none";
+
+        errorText.innerHTML =
+        "❌ " + error.message;
+
+    }
+
+}
+
+/* =========================
+   RENDER USER
+========================= */
+
+const renderUser = (users) => {
+
+    let list =
+    document.getElementById("dataUser");
+
+    list.innerHTML = "";
+
+    if(users.length === 0){
+
+        list.innerHTML =
+        "<li>Tidak ditemukan</li>";
+
+        return;
+
+    }
+
+    users.forEach(user=>{
+
+        let li =
+        document.createElement("li");
+
+        li.innerHTML = `
+        
+        <img
+        src="${user.image}"
+        class="user-img"
+        >
+
+        <div>
+
+            <b>
+                ${user.firstName}
+                ${user.lastName}
+            </b>
+
+            <br>
+
+            ${user.email}
+
+        </div>
+        
+        `;
+
+        list.appendChild(li);
+
+    });
+
+}
+
+/* =========================
+   SEARCH FILTER
+========================= */
+
+const cariUser = () => {
+
+    let keyword =
+    document
+    .getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+    let hasil =
+    semuaUser.filter(user=>{
+
+        let nama =
+        `${user.firstName} ${user.lastName}`
+        .toLowerCase();
+
+        return nama.includes(keyword);
+
+    });
+
+    renderUser(hasil);
+
+}
+
+document
+.getElementById("searchInput")
+.addEventListener(
+    "keyup",
+    cariUser
+);
+
+/* =========================
+   LOAD AWAL
+========================= */
+
+renderHobi();
+
+ambilData();
+
+</script>
+
+</body>
+</html>
